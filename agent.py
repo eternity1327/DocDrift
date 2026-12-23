@@ -1,11 +1,13 @@
 import json
 import os
-import urllib.request
 from pathlib import Path
 
-from store import search
+from openai import OpenAI
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+from store import search
+from tracing import setup_tracing
+
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 NOT_FOUND = "I couldn't find this in the company docs. Please ask the document owner or HR."
 
 SYSTEM_PROMPT = """You answer employee questions using ONLY the company doc sections given to you.
@@ -38,22 +40,27 @@ def format_context(hits):
 
 
 def call_llm(question, context):
-    body = json.dumps({
-        "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
-        "temperature": 0,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Doc sections:\n{context}\n\nQuestion: {question}"},
-        ],
-    }).encode()
-    request = urllib.request.Request(GROQ_URL, data=body, headers={
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {os.environ['GROQ_API_KEY']}",
-        "User-Agent": "docdrift",
-    })
-    with urllib.request.urlopen(request) as response:
-        return json.loads(json.load(response)["choices"][0]["message"]["content"])
+    model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"Doc sections:\n{context}\n\nQuestion: {question}"},
+    ]
+    with setup_tracing().start_as_current_span("groq.chat") as span:
+        span.set_attribute("gen_ai.span.kind", "LLM")
+        span.set_attribute("gen_ai.request.model", model)
+        span.set_attribute("input.value", json.dumps(messages))
+        client = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url=GROQ_BASE_URL)
+        response = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            response_format={"type": "json_object"},
+            messages=messages,
+        )
+        content = response.choices[0].message.content
+        span.set_attribute("output.value", content)
+        span.set_attribute("gen_ai.usage.input_tokens", response.usage.prompt_tokens)
+        span.set_attribute("gen_ai.usage.output_tokens", response.usage.completion_tokens)
+        return json.loads(content)
 
 
 def verify(reply, hits):
@@ -71,6 +78,18 @@ def verify(reply, hits):
 
 def answer(question):
     load_env()
-    hits = search(question, k=5)
-    reply = call_llm(question, format_context(hits))
-    return verify(reply, hits)
+    tracer = setup_tracing()
+    with tracer.start_as_current_span("docdrift.answer") as span:
+        span.set_attribute("gen_ai.span.kind", "AGENT")
+        span.set_attribute("input.value", question)
+        with tracer.start_as_current_span("docdrift.search") as search_span:
+            search_span.set_attribute("gen_ai.span.kind", "RETRIEVER")
+            search_span.set_attribute("input.value", question)
+            hits = search(question, k=5)
+            search_span.set_attribute("retrieved.sources", [h["source"] for h in hits])
+        reply = verify(call_llm(question, format_context(hits)), hits)
+        span.set_attribute("output.value", reply["answer"])
+        span.set_attribute("docdrift.found", bool(reply.get("found")))
+        span.set_attribute("docdrift.conflicts", len(reply["conflicts"]))
+        span.set_attribute("docdrift.flag", reply.get("flag", ""))
+        return reply

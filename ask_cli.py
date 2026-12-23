@@ -1,6 +1,7 @@
 import sys
 
 from agent import answer
+from tracing import flush
 
 
 def main():
@@ -13,6 +14,7 @@ def main():
         print(f"Conflict: {' vs '.join(conflict['docs'])} - {conflict['detail']}")
     if reply.get("flag"):
         print(f"Flag: {reply['flag']}")
+    flush()
 
 
 if __name__ == "__main__":
