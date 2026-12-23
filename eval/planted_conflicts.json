@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C1",
+    "topic": "Vacation leave policy version",
+    "docs": ["hr/leave-policy-v1.md", "hr/leave-policy-v2.md"],
+    "current": "hr/leave-policy-v2.md",
+    "type": "superseded",
+    "detail": "v1 says 15 days, 5 carry over, 3 days notice. v2 says 18 days, 10 carry over, 5 days notice."
+  },
+  {
+    "id": "C2",
+    "topic": "Vacation leave days",
+    "docs": ["hr/employee-handbook.md", "hr/leave-policy-v2.md"],
+    "current": "hr/leave-policy-v2.md",
+    "type": "stale_reference",
+    "detail": "Handbook still says 15 vacation days. Leave policy v2 says 18."
+  },
+  {
+    "id": "C3",
+    "topic": "Work from home days",
+    "docs": ["hr/onboarding-guide.md", "hr/remote-work-policy.md"],
+    "current": "hr/remote-work-policy.md",
+    "type": "contradiction",
+    "detail": "Onboarding guide says 2 days a week. Remote work policy says 3."
+  },
+  {
+    "id": "C4",
+    "topic": "Password rules",
+    "docs": ["it/it-faq.md", "it/password-policy.md"],
+    "current": "it/password-policy.md",
+    "type": "outdated",
+    "detail": "IT FAQ says 8 characters and every 90 days. Password policy says 14 characters and every 180 days."
+  },
+  {
+    "id": "C5",
+    "topic": "Expense claim deadline",
+    "docs": ["finance/travel-policy.md", "finance/expense-policy.md"],
+    "current": "finance/expense-policy.md",
+    "type": "contradiction",
+    "detail": "Travel policy says submit within 15 days. Expense policy says within 30 days."
+  },
+  {
+    "id": "C6",
+    "topic": "Working hours",
+    "docs": ["hr/employee-handbook.md", "ops/office-guide.md"],
+    "current": "ops/office-guide.md",
+    "type": "contradiction",
+    "detail": "Handbook says 8:00 AM to 5:00 PM. Office guide says core hours are 9:00 AM to 6:00 PM."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {"id": "Q1", "type": "answer", "question": "How many vacation leave days do I get per year?", "expected_answer": "18 days", "expected_source": "hr/leave-policy-v2.md", "should_flag_conflict": true},
+  {"id": "Q2", "type": "answer", "question": "How many unused vacation days can I carry over?", "expected_answer": "Up to 10 days", "expected_source": "hr/leave-policy-v2.md", "should_flag_conflict": true},
+  {"id": "Q3", "type": "answer", "question": "How many days a week can I work from home?", "expected_answer": "Up to 3 days, Tuesday is a required office day", "expected_source": "hr/remote-work-policy.md", "should_flag_conflict": true},
+  {"id": "Q4", "type": "answer", "question": "How long does my password need to be?", "expected_answer": "At least 14 characters", "expected_source": "it/password-policy.md", "should_flag_conflict": true},
+  {"id": "Q5", "type": "answer", "question": "How often do I change my password?", "expected_answer": "Every 180 days", "expected_source": "it/password-policy.md", "should_flag_conflict": true},
+  {"id": "Q6", "type": "answer", "question": "When is the deadline to submit an expense claim?", "expected_answer": "Within 30 days of the expense date", "expected_source": "finance/expense-policy.md", "should_flag_conflict": true},
+  {"id": "Q7", "type": "answer", "question": "What are the core working hours?", "expected_answer": "9:00 AM to 6:00 PM", "expected_source": "ops/office-guide.md", "should_flag_conflict": true},
+  {"id": "Q8", "type": "answer", "question": "What is the overtime pay rate?", "expected_answer": "125% of the hourly rate", "expected_source": "hr/overtime-policy.md", "should_flag_conflict": false},
+  {"id": "Q9", "type": "answer", "question": "How fast is a laptop request fulfilled?", "expected_answer": "Within 5 business days after approval", "expected_source": "it/laptop-request.md", "should_flag_conflict": false},
+  {"id": "Q10", "type": "answer", "question": "Who approves a purchase worth PHP 80,000?", "expected_answer": "The CFO, with at least 3 supplier quotes", "expected_source": "finance/procurement-policy.md", "should_flag_conflict": false},
+  {"id": "Q11", "type": "answer", "question": "How soon should I report a phishing email?", "expected_answer": "Within 1 hour", "expected_source": "it/security-incident.md", "should_flag_conflict": false},
+  {"id": "Q12", "type": "answer", "question": "What VPN app do I use?", "expected_answer": "GlobalProtect", "expected_source": "it/vpn-guide.md", "should_flag_conflict": false},
+  {"id": "Q13", "type": "answer", "question": "What is the meal allowance for local trips?", "expected_answer": "PHP 800 per day", "expected_source": "finance/travel-policy.md", "should_flag_conflict": false},
+  {"id": "Q14", "type": "not_found", "question": "How many days of paternity leave do I get?", "expected_answer": "Not found", "expected_source": null, "should_flag_conflict": false},
+  {"id": "Q15", "type": "not_found", "question": "Can I bring my dog to the office?", "expected_answer": "Not found", "expected_source": null, "should_flag_conflict": false},
+  {"id": "Q16", "type": "not_found", "question": "What is the company's 13th month pay schedule?", "expected_answer": "Not found", "expected_source": null, "should_flag_conflict": false}
+]
