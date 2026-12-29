@@ -38,13 +38,34 @@ Copy `.env.example` to `.env` and add your Groq key.
 ```
 python search_cli.py index
 python ask_cli.py "how many vacation days do I get"
+python scan_cli.py
+```
+
+`scan_cli.py` checks every doc against its closest neighbors, lists each conflict with the doc to fix and its owner, saves them to `conflicts.json`, and scores the result against the 6 planted conflicts.
+
+## Evals
+
+```
+python run_evals.py
+python run_evals.py Q7
+```
+
+`run_evals.py` asks the test questions and checks four things: found or not found, the source doc, the conflict flag, and the answer. A full run uses about 29 Groq requests, and the free tier allowed 100 a day when we tested.
+
+`run_fi_evals.py` scores the saved answers with Future AGI's `context_adherence`. It needs its own environment:
+
+```
+python -m venv .venv-evals
+.venv-evals\Scripts\python -m pip install agent-learning-kit==0.3.8
+.venv-evals\Scripts\python run_fi_evals.py
 ```
 
 ## Status
 
 - [x] Document search (ChromaDB + Ollama embeddings)
 - [x] Answer agent with citations and "not found" (Groq)
-- [ ] Conflict scan across all docs
+- [x] Conflict scan across all docs, scored against planted conflicts
 - [ ] Owner review: approve or reject fixes
-- [ ] Future AGI tracing and evals
+- [x] Future AGI tracing
+- [x] Evals: 16 test questions, plus Future AGI context adherence
 - [ ] Web UI

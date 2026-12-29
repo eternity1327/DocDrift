@@ -1,0 +1,128 @@
+[
+  {
+    "topic": "Claim Submission Deadline",
+    "doc_a_says": "Submit expense claims within 30 days of the expense date.",
+    "doc_b_says": "Submit travel expense claims within 15 days after the trip.",
+    "current": "finance/expense-policy.md",
+    "outdated": "finance/travel-policy.md",
+    "fix": "Change the travel policy to require claim submission within 30 days, matching the expense policy.",
+    "docs": [
+      "finance/expense-policy.md",
+      "finance/travel-policy.md"
+    ],
+    "owner": "Ana Cruz",
+    "status": "pending"
+  },
+  {
+    "topic": "vacation leave days",
+    "doc_a_says": "Regular employees get 15 days of paid vacation leave per year",
+    "doc_b_says": "Regular employees get 18 days of paid vacation leave per year",
+    "current": "hr/leave-policy-v2.md",
+    "outdated": "hr/employee-handbook.md",
+    "fix": "Update the employee handbook to state that regular employees receive 18 days of paid vacation leave per year.",
+    "docs": [
+      "hr/employee-handbook.md",
+      "hr/leave-policy-v2.md"
+    ],
+    "owner": "Maria Santos",
+    "status": "pending"
+  },
+  {
+    "topic": "Office Hours",
+    "doc_a_says": "Office hours are 8:00 AM to 5:00 PM, Monday to Friday, with a 1-hour lunch break.",
+    "doc_b_says": "Office is open from 7:00 AM to 7:00 PM, Monday to Friday. Core working hours are 9:00 AM to 6:00 PM.",
+    "current": "ops/office-guide.md",
+    "outdated": "hr/employee-handbook.md",
+    "fix": "Update the office hours in hr/employee-handbook.md to match the 7:00\u202fAM\u20137:00\u202fPM schedule (core 9:00\u202fAM\u20136:00\u202fPM) in ops/office-guide.md.",
+    "docs": [
+      "hr/employee-handbook.md",
+      "ops/office-guide.md"
+    ],
+    "owner": "Maria Santos",
+    "status": "pending"
+  },
+  {
+    "topic": "Vacation Leave",
+    "doc_a_says": "Regular employees get 15 days of paid vacation leave per year.",
+    "doc_b_says": "Regular employees get 18 days of paid vacation leave per year.",
+    "current": "hr/leave-policy-v2.md",
+    "outdated": "hr/leave-policy-v1.md",
+    "fix": "Change the vacation leave entitlement to 18 days per year in the superseded document.",
+    "docs": [
+      "hr/leave-policy-v1.md",
+      "hr/leave-policy-v2.md"
+    ],
+    "owner": "Maria Santos",
+    "status": "pending"
+  },
+  {
+    "topic": "Carry Over",
+    "doc_a_says": "Up to 5 unused vacation days can be carried over to the next year.",
+    "doc_b_says": "Up to 10 unused vacation days can be carried over to the next year.",
+    "current": "hr/leave-policy-v2.md",
+    "outdated": "hr/leave-policy-v1.md",
+    "fix": "Update the carry\u2011over limit to 10 days in the older document.",
+    "docs": [
+      "hr/leave-policy-v1.md",
+      "hr/leave-policy-v2.md"
+    ],
+    "owner": "Maria Santos",
+    "status": "pending"
+  },
+  {
+    "topic": "Filing",
+    "doc_a_says": "File vacation leave at least 3 working days in advance through the HR portal.",
+    "doc_b_says": "File vacation leave at least 5 working days in advance through the HR portal.",
+    "current": "hr/leave-policy-v2.md",
+    "outdated": "hr/leave-policy-v1.md",
+    "fix": "Adjust the filing notice period to at least 5 working days in the superseded file.",
+    "docs": [
+      "hr/leave-policy-v1.md",
+      "hr/leave-policy-v2.md"
+    ],
+    "owner": "Maria Santos",
+    "status": "pending"
+  },
+  {
+    "topic": "remote work days after probation",
+    "doc_a_says": "After probation, you may work from home up to 2 days a week with your manager's approval.",
+    "doc_b_says": "Employees can work from home up to 3 days per week.",
+    "current": "hr/remote-work-policy.md",
+    "outdated": "hr/onboarding-guide.md",
+    "fix": "Update the onboarding guide to state that after probation employees may work from home up to 3 days per week, matching the remote work policy.",
+    "docs": [
+      "hr/onboarding-guide.md",
+      "hr/remote-work-policy.md"
+    ],
+    "owner": "Paolo Reyes",
+    "status": "pending"
+  },
+  {
+    "topic": "Password Length",
+    "doc_a_says": "At least 8 characters, with one number and one symbol.",
+    "doc_b_says": "Passwords must be at least 14 characters long.",
+    "current": "it/password-policy.md",
+    "outdated": "it/it-faq.md",
+    "fix": "Update the FAQ to require passwords of at least 14 characters.",
+    "docs": [
+      "it/it-faq.md",
+      "it/password-policy.md"
+    ],
+    "owner": "Carlo Mendoza",
+    "status": "pending"
+  },
+  {
+    "topic": "Password Change Frequency",
+    "doc_a_says": "Every 90 days. You will get an email reminder.",
+    "doc_b_says": "Passwords must be changed every 180 days.",
+    "current": "it/password-policy.md",
+    "outdated": "it/it-faq.md",
+    "fix": "Update the FAQ to state passwords must be changed every 180 days.",
+    "docs": [
+      "it/it-faq.md",
+      "it/password-policy.md"
+    ],
+    "owner": "Carlo Mendoza",
+    "status": "pending"
+  }
+]

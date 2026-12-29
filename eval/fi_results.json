@@ -1,0 +1,80 @@
+[
+  {
+    "id": "Q1",
+    "question": "How many vacation leave days do I get per year?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the current vacation leave policy for regular employees as stated in the active version of the policy document. It correctly identifies the 18-day entitlement, which is the most recent and active information provided in the context. No external or contradictory information was introduced."
+  },
+  {
+    "id": "Q2",
+    "question": "How many unused vacation days can I carry over?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the current policy stated in the active document, which specifies that up to 10 unused vacation days can be carried over. This claim is directly supported by the provided context for version 2.0 of the leave policy. No external or contradictory information was introduced."
+  },
+  {
+    "id": "Q3",
+    "question": "How many days a week can I work from home?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the remote work policy stated in the active document, which explicitly allows employees to work from home up to 3 days per week. It correctly prioritizes the active policy over the conflicting information found in the onboarding guide. To provide a more complete answer, you could also mention the requirement that Tuesday is a mandatory office day."
+  },
+  {
+    "id": "Q4",
+    "question": "How long does my password need to be?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the requirement stated in the password policy document, which specifies a minimum length of 14 characters. This claim is directly supported by the provided context. To improve clarity, you could also mention that this policy is effective as of April 1, 2026."
+  },
+  {
+    "id": "Q5",
+    "question": "How often do I change my password?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the information provided in the password policy document, which explicitly states that passwords must be changed every 180 days. While the IT FAQ suggests a 90-day interval, the password policy document is the more recent and specific source for this requirement. The output is fully supported by the provided context."
+  },
+  {
+    "id": "Q6",
+    "question": "When is the deadline to submit an expense claim?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the information provided in the expense policy section of the context. It correctly states the 30-day deadline for submitting expense claims as specified in the finance/expense-policy.md document. No external information was introduced, and the claim is fully supported."
+  },
+  {
+    "id": "Q7",
+    "question": "What are the core working hours?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the core working hours stated in the Office Guide section of the provided context. The statement is directly supported by the text which explicitly defines core working hours as 9:00 AM to 6:00 PM. No external information was introduced, and the claim is fully grounded."
+  },
+  {
+    "id": "Q8",
+    "question": "What is the overtime pay rate?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the information provided in the context regarding overtime pay. The statement matches the text found in the overtime policy section exactly. No external information was introduced, and the claim is fully supported."
+  },
+  {
+    "id": "Q9",
+    "question": "How fast is a laptop request fulfilled?",
+    "context_adherence": 1.0,
+    "reason": "The output is perfectly faithful to the provided context. It directly quotes the turnaround time for requests as stated in the laptop request documentation. No external information was added, and the claim is fully supported."
+  },
+  {
+    "id": "Q10",
+    "question": "Who approves a purchase worth PHP 80,000?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the procurement policy stated in the context, which requires CFO approval for purchases exceeding PHP 50,000. The conclusion that an PHP 80,000 purchase falls under this requirement is a direct and correct application of the provided policy. No external information was introduced, and the claim is fully supported by the source text."
+  },
+  {
+    "id": "Q11",
+    "question": "How soon should I report a phishing email?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the reporting timeframe specified in the security incident documentation. It directly matches the instruction to report within 1 hour of noticing an incident found in the provided context. No external information was added, and the claim is fully supported."
+  },
+  {
+    "id": "Q12",
+    "question": "What VPN app do I use?",
+    "context_adherence": 1.0,
+    "reason": "The output is perfectly faithful to the provided context, as it directly quotes the instruction found in the 'Client' section of the VPN Guide. No external information was introduced, and the claim is fully supported by the source text. To provide more utility, the response could have included the connection steps mentioned in the subsequent section of the context."
+  },
+  {
+    "id": "Q13",
+    "question": "What is the meal allowance for local trips?",
+    "context_adherence": 1.0,
+    "reason": "The output accurately reflects the information provided in the context regarding the meal allowance. The statement 'PHP 800 per day for local trips' is directly supported by the Business Travel Policy section. No external information was introduced, and the claim is entirely faithful to the source."
+  }
+]

@@ -4,10 +4,12 @@ from pathlib import Path
 
 from openai import OpenAI
 
+from env import load_env
 from store import search
 from tracing import setup_tracing
 
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+CONFLICTS_FILE = Path(__file__).parent / "conflicts.json"
 NOT_FOUND = "I couldn't find this in the company docs. Please ask the document owner or HR."
 
 SYSTEM_PROMPT = """You answer employee questions using ONLY the company doc sections given to you.
@@ -16,19 +18,10 @@ Rules:
 - If sections disagree, trust the one with status "active" and the newest effective_date.
 - Never use outside knowledge. Never guess numbers.
 - List every disagreement you see between sections in conflicts.
+- If a known conflict quotes the fact you used in your answer, list it in conflicts too. Leave out the others.
 Reply with JSON only:
 {"found": true, "answer": "...", "source": "path of the doc you used", "section": "section name",
  "conflicts": [{"docs": ["path a", "path b"], "detail": "what disagrees"}]}"""
-
-
-def load_env():
-    env_file = Path(__file__).parent / ".env"
-    if not env_file.exists():
-        return
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        if "=" in line and not line.startswith("#"):
-            key, value = line.split("=", 1)
-            os.environ.setdefault(key.strip(), value.strip())
 
 
 def format_context(hits):
@@ -39,17 +32,17 @@ def format_context(hits):
     )
 
 
-def call_llm(question, context):
+def chat_json(system_prompt, user_content, span_name):
     model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Doc sections:\n{context}\n\nQuestion: {question}"},
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_content},
     ]
-    with setup_tracing().start_as_current_span("groq.chat") as span:
+    with setup_tracing().start_as_current_span(span_name) as span:
         span.set_attribute("gen_ai.span.kind", "LLM")
         span.set_attribute("gen_ai.request.model", model)
         span.set_attribute("input.value", json.dumps(messages))
-        client = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url=GROQ_BASE_URL)
+        client = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url=GROQ_BASE_URL, max_retries=5)
         response = client.chat.completions.create(
             model=model,
             temperature=0,
@@ -61,6 +54,22 @@ def call_llm(question, context):
         span.set_attribute("gen_ai.usage.input_tokens", response.usage.prompt_tokens)
         span.set_attribute("gen_ai.usage.output_tokens", response.usage.completion_tokens)
         return json.loads(content)
+
+
+def known_conflicts(sources):
+    if not CONFLICTS_FILE.exists():
+        return "None"
+    conflicts = json.loads(CONFLICTS_FILE.read_text(encoding="utf-8"))
+    lines = [
+        f"- {c['topic']}: {c['docs'][0]} says \"{c['doc_a_says']}\" but {c['docs'][1]} says \"{c['doc_b_says']}\""
+        for c in conflicts if set(c["docs"]) <= sources
+    ]
+    return "\n".join(lines) or "None"
+
+
+def call_llm(question, context, conflicts):
+    content = f"Doc sections:\n{context}\n\nKnown conflicts:\n{conflicts}\n\nQuestion: {question}"
+    return chat_json(SYSTEM_PROMPT, content, "groq.chat")
 
 
 def verify(reply, hits):
@@ -87,7 +96,9 @@ def answer(question):
             search_span.set_attribute("input.value", question)
             hits = search(question, k=5)
             search_span.set_attribute("retrieved.sources", [h["source"] for h in hits])
-        reply = verify(call_llm(question, format_context(hits)), hits)
+        context = format_context(hits)
+        reply = verify(call_llm(question, context, known_conflicts({h["source"] for h in hits})), hits)
+        reply["context"] = context
         span.set_attribute("output.value", reply["answer"])
         span.set_attribute("docdrift.found", bool(reply.get("found")))
         span.set_attribute("docdrift.conflicts", len(reply["conflicts"]))
