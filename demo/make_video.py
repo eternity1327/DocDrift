@@ -12,6 +12,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 SHOTS = HERE / "out" / "shots"
+CLIPS = HERE / "out" / "clips"
+TRACE = HERE / "trace.png"
+ROOT = HERE.parent
 AUDIO = HERE / "out" / "audio"
 VIDEO = HERE / "out" / "docdrift_demo.mp4"
 W, H, FPS, RATE = 1920, 1080, 30, 24000
@@ -45,17 +48,21 @@ SCENES = [
             "the old policy still say fifteen."),
     ("notfound", "When the answer isn't in any doc, like paternity leave, it says so instead of guessing. "
                  "And if the model ever cites a doc it didn't actually retrieve, DocDrift throws that answer out."),
+    ("scan", "I planted six conflicts in the docs on purpose. When I ran the conflict scan, it caught all six."),
     ("conflicts", "The conflict scan checks every doc against its closest neighbors and lists each "
                   "contradiction. It shows which doc is current, which one is outdated, a suggested fix, and "
                   "the owner. The owner approves or rejects the fix with one click."),
     ("how", "Under the hood, Ollama embeddings find the right sections in ChromaDB. A Groq model writes the "
             "answer. Then DocDrift checks every citation before you see it. Every step is traced in Future AGI."),
+    ("trace", "Here are the real traces in Future AGI. Every question, every answer, and every eval run shows up, "
+              "so I can see exactly what the agent did."),
     ("evals", "To test it, I wrote sixteen questions with known answers, including three that aren't in any "
               "doc. It passes fifteen on every check, and Future AGI scores its answers one point zero for "
               "sticking to the docs. The evals also caught a real bug. It said you can work from home three "
               "days, but left out that Tuesday is a required office day. I fixed the prompt, and that question "
               "now passes. The one left: it doesn't treat office hours and core hours as the same rule."),
-    ("close", "DocDrift. Answers from your docs, and catches the ones that drifted. The code is on GitHub."),
+    ("close", "Next, I want to connect it to Google Drive and Notion, so it can watch a company's real docs. "
+              "DocDrift. Answers from your docs, and catches the ones that drifted. The code is on GitHub."),
 ]
 
 
@@ -195,7 +202,10 @@ def lerp_rect(a, b, k):
 
 
 def render_shot(shot, boxes, keys, t, d):
-    src = Image.open(SHOTS / f"{shot}.png").convert("RGB")
+    return render_shot_image(Image.open(SHOTS / f"{shot}.png").convert("RGB"), boxes, keys, t)
+
+
+def render_shot_image(src, boxes, keys, t):
     plan = [(0.0, FULL, None)] + [(start, focus_rect(boxes[k]), boxes[k]) for start, k in keys if boxes.get(k)]
     rect, hl = FULL, None
     for i, (start, target, box) in enumerate(plan):
@@ -247,16 +257,87 @@ def render_how(t, d):
 def render_close(t, d):
     img = blank()
     draw = ImageDraw.Draw(img)
+    if t < 5.5:
+        center_text(draw, 300, "What's next", 40, MUTED, False)
+        slam(img, t, 0.3, "Google Drive", 90, WHITE, 470)
+        slam(img, t, 1.8, "+ Notion", 90, BLUE, 600)
+        return img
     logo(draw, 400, 170)
     center_text(draw, 540, "Answers from your docs. Catches the ones that drifted.", 44, MUTED, False)
-    if t > 2.5:
-        a = appear(t, 2.5)
+    a = appear(t, 8.0)
+    if a > 0:
         center_text(draw, 700, "github.com/eternity1327/DocDrift", 48, fade(BLUE, a))
         center_text(draw, 790, "Built for Future AGI Hacks · Track 5", 34, fade(MUTED, a), False)
     return img
 
 
+def scan_lines():
+    conflicts = json.loads((ROOT / "conflicts.json").read_text(encoding="utf-8"))
+    planted = json.loads((ROOT / "eval" / "planted_conflicts.json").read_text(encoding="utf-8"))
+    expected = {tuple(sorted(p["docs"])) for p in planted}
+    caught = expected & {tuple(sorted(c["docs"])) for c in conflicts}
+    lines = ["$ python scan_cli.py", ""]
+    lines += [f"- {c['topic'][:1].upper() + c['topic'][1:]}: {c['outdated']} is outdated" for c in conflicts]
+    lines += ["", f"Caught {len(caught)} of {len(expected)} planted conflicts"]
+    return lines
+
+
+def render_scan(t, d):
+    img = blank()
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle([160, 110, 1760, 900], 24, fill=(9, 13, 24), outline=CARD, width=3)
+    for i, c in enumerate([RED, AMBER, GREEN]):
+        draw.ellipse([200 + i * 44, 140, 226 + i * 44, 166], fill=c)
+    lines = scan_lines()
+    shown = int(min(t / max(d - 2.5, 1), 1) * len(lines)) + 1
+    for i, line in enumerate(lines[:shown]):
+        last = i == len(lines) - 1
+        color = GREEN if last else BLUE if line.startswith("$") else WHITE
+        draw.text((220, 210 + i * 46), line, font=font(40 if last else 30, last), fill=color)
+    return img
+
+
+TRACE_BOXES = {"rows": [20, 505, 1870, 415], "first": [20, 505, 1870, 100]}
+
+
+def render_trace(t, d):
+    return render_shot_image(Image.open(TRACE).convert("RGB"), TRACE_BOXES, [(1.5, "rows"), (5.5, "first")], t)
+
+
+class Clip:
+    def __init__(self, path, shift):
+        self.shift = shift
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-loglevel", "error", "-i", str(path), "-vf", f"fps={FPS},crop=1020:574:210:0,scale={W}:{H}:flags=lanczos",
+             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.index, self.frame = -1, None
+
+    def at(self, t):
+        target = max(round((t + self.shift) * FPS), 0)
+        while self.index < target:
+            data = self.proc.stdout.read(W * H * 3)
+            if len(data) < W * H * 3:
+                break
+            self.frame, self.index = data, self.index + 1
+        return Image.frombytes("RGB", (W, H), self.frame)
+
+
+CLIP_ALIGN = {"ask": ("answer", 6.5), "notfound": ("answer", 2.5), "conflicts": ("tab", 0.5), "evals": ("tab", 0.5)}
+
+
+def clip_renderer(name):
+    marks_file = CLIPS / "marks.json"
+    if name not in CLIP_ALIGN or not marks_file.exists():
+        return None
+    key, at = CLIP_ALIGN[name]
+    clip = Clip(CLIPS / f"{name}.webm", json.loads(marks_file.read_text())[name][key] - at)
+    return lambda t, d: clip.at(t)
+
+
 def scene_renderer(name, boxes):
+    clip = clip_renderer(name)
+    if clip:
+        return clip
     shots = {
         "ask": ("02_answer", [(2.5, "input"), (6.5, "card"), (9.0, "source"), (11.5, "warn")]),
         "notfound": ("03_notfound", [(0.6, "card")]),
@@ -270,8 +351,8 @@ def scene_renderer(name, boxes):
         return lambda t, d: render_shot(shot, boxes[shot], keys, t, d)
     if name == "conflicts_approved":
         return lambda t, d: render_shot("05_approved", boxes["05_approved"], [(0.3, "first")], t, d)
-    return {"hook": render_hook, "problem": render_problem, "intro": render_intro,
-            "how": render_how, "close": render_close}[name]
+    return {"hook": render_hook, "problem": render_problem, "intro": render_intro, "scan": render_scan,
+            "how": render_how, "trace": render_trace, "close": render_close}[name]
 
 
 def caption_chunks(text):
@@ -353,6 +434,27 @@ def whoosh(length=0.45):
     return (smooth * env * 2200).astype(np.float32)
 
 
+def music(total):
+    n = int((total + 1) * RATE)
+    t = np.arange(n) / RATE
+    chords = [(261.6, 329.6, 392.0, 493.9), (220.0, 261.6, 329.6, 392.0),
+              (174.6, 220.0, 261.6, 329.6), (196.0, 246.9, 293.7, 392.0)]
+    out = np.zeros(n, dtype=np.float32)
+    bar = 4.0
+    for k in range(int(total / bar) + 2):
+        a, b = int(k * bar * RATE), min(int((k + 1.5) * bar * RATE), n)
+        if a >= n:
+            break
+        seg = t[a:b] - k * bar
+        env = np.sin(np.pi * np.clip(seg / (1.5 * bar), 0, 1)) ** 2
+        for f in chords[k % 4]:
+            out[a:b] += (np.sin(2 * np.pi * f * seg) + 0.3 * np.sin(4 * np.pi * f * seg)) * env
+    fade_n = int(2 * RATE)
+    out[:fade_n] *= np.linspace(0, 1, fade_n)
+    out[-fade_n:] *= np.linspace(1, 0, fade_n)
+    return out / np.abs(out).max() * 1100
+
+
 def build_timeline(clips):
     timeline, start = [], 0.0
     for (name, text), clip in zip(SCENES, clips):
@@ -363,7 +465,7 @@ def build_timeline(clips):
 
 
 def write_mix(timeline, total):
-    mix = np.zeros(int((total + 1) * RATE), dtype=np.float32)
+    mix = music(total)
     sfx = whoosh()
     for _, _, start, _, clip in timeline:
         i = int(start * RATE)
@@ -381,7 +483,7 @@ def write_mix(timeline, total):
 
 
 def frame_for(name, renderer, t, d, boxes):
-    if name == "conflicts" and t > d * 0.72:
+    if name == "conflicts" and t > d * 0.72 and not (CLIPS / "marks.json").exists():
         return scene_renderer("conflicts_approved", boxes)(t - d * 0.72, d)
     return renderer(t, d)
 
