@@ -17,8 +17,9 @@ Rules:
 - If no section answers the question, set found to false.
 - If sections disagree, trust the one with status "active" and the newest effective_date.
 - Never use outside knowledge. Never guess numbers.
+- Include every condition or exception the doc attaches to the rule (required days, limits, approvals).
 - List every disagreement you see between sections in conflicts.
-- If a known conflict quotes the fact you used in your answer, list it in conflicts too. Leave out the others.
+- If a known conflict is about the same topic as the question, list it in conflicts too. Leave out the others.
 Reply with JSON only:
 {"found": true, "answer": "...", "source": "path of the doc you used", "section": "section name",
  "conflicts": [{"docs": ["path a", "path b"], "detail": "what disagrees"}]}"""
