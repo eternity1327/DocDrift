@@ -508,7 +508,8 @@ def main():
         for f in range(round(d * FPS)):
             t = f / FPS
             img = frame_for(name, renderer, t, d, boxes)
-            draw_caption(img, caption_at(chunks, t, d))
+            if name != "close":
+                draw_caption(img, caption_at(chunks, t, d))
             ffmpeg.stdin.write(img.tobytes())
         print(f"Rendered {name}", flush=True)
     ffmpeg.stdin.close()
