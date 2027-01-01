@@ -39,7 +39,10 @@ Copy `.env.example` to `.env` and add your Groq key.
 python search_cli.py index
 python ask_cli.py "how many vacation days do I get"
 python scan_cli.py
+python app.py
 ```
+
+`app.py` starts the web app at http://localhost:8000 with three tabs: Ask, Conflicts (approve or reject each fix) and Evals.
 
 `scan_cli.py` checks every doc against its closest neighbors, lists each conflict with the doc to fix and its owner, saves them to `conflicts.json`, and scores the result against the 6 planted conflicts.
 
@@ -65,7 +68,11 @@ python -m venv .venv-evals
 - [x] Document search (ChromaDB + Ollama embeddings)
 - [x] Answer agent with citations and "not found" (Groq)
 - [x] Conflict scan across all docs, scored against planted conflicts
-- [ ] Owner review: approve or reject fixes
+- [x] Owner review: approve or reject fixes
 - [x] Future AGI tracing
 - [x] Evals: 16 test questions, plus Future AGI context adherence
-- [ ] Web UI
+- [x] Web UI
+
+## Demo video
+
+`demo/capture.py` records screens from the running app, and `demo/make_video.py` turns them into a narrated demo video (Edge TTS + FFmpeg).

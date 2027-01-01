@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocDrift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root {
+  --ink: #14213D; --soft: #4A5568; --muted: #6B7280; --bg: #F5F7FB; --card: #FFFFFF;
+  --line: #DDE3EE; --blue: #2F5BEA; --blue-soft: #E8EEFF; --green: #12795B; --green-soft: #E3F5EE;
+  --amber: #8A5A00; --amber-soft: #FDF1D8; --red: #B4372E; --red-soft: #FCE8E6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+button, input { font: inherit; }
+header { background: var(--ink); color: #F5F7FB; }
+.bar { max-width: 980px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 24px; }
+.logo { font-size: 24px; }
+.logo span { color: #8FB0FF; }
+.tagline { color: #B8C2D9; font-size: 14px; }
+nav { margin-left: auto; display: flex; gap: 6px; }
+nav button { background: transparent; border: none; color: #B8C2D9; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+nav button[aria-current=page] { background: #2A3A60; color: #FFFFFF; }
+.badge { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--red); color: #FFF; font-size: 12px; margin-left: 4px; }
+main { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
+.intro { color: var(--soft); margin: 6px 0 20px; }
+.ask { display: flex; gap: 10px; }
+.ask input { flex: 1; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 17px; }
+.btn { padding: 12px 20px; border-radius: 12px; border: none; background: var(--blue); color: #FFF; font-weight: 700; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
+.chips button { border: 1.5px solid var(--line); background: var(--card); padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--soft); }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
+.answer { font-size: 20px; font-weight: 600; margin: 6px 0 12px; }
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.source { display: inline-block; background: var(--blue-soft); color: var(--blue); padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+.warn { margin-top: 14px; background: var(--amber-soft); color: var(--amber); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.notfound .answer { color: var(--soft); }
+.notfound { border-left: 5px solid var(--muted); }
+.found { border-left: 5px solid var(--green); }
+.error { color: var(--red); font-weight: 600; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.side { border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.side.current { background: var(--green-soft); }
+.side.outdated { background: var(--red-soft); }
+.side b { display: block; font-size: 13px; margin-bottom: 4px; }
+.fix { color: var(--soft); margin: 0 0 14px; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.approve { background: var(--green); }
+.reject { background: transparent; color: var(--red); border: 1.5px solid var(--red); }
+.status { font-weight: 700; padding: 4px 10px; border-radius: 8px; font-size: 14px; }
+.status.pending { background: var(--amber-soft); color: var(--amber); }
+.status.approved { background: var(--green-soft); color: var(--green); }
+.status.rejected { background: var(--red-soft); color: var(--red); }
+.undo { background: none; border: none; color: var(--blue); cursor: pointer; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 16px; }
+.tile .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+th { background: #EEF2F9; font-size: 13px; color: var(--soft); }
+.pass { color: var(--green); font-weight: 700; }
+.fail { color: var(--red); font-weight: 700; }
+@media (max-width: 720px) { .compare, .tiles { grid-template-columns: 1fr; } .bar { flex-wrap: wrap; } nav { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <h1 class="logo">Doc<span>Drift</span></h1>
+      <div class="tagline">Answers from your docs. Catches the ones that drifted.</div>
+    </div>
+    <nav>
+      <button data-tab="ask" aria-current="page">Ask</button>
+      <button data-tab="conflicts">Conflicts <span class="badge" id="pending-count" hidden></span></button>
+      <button data-tab="evals">Evals</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tab-ask">
+    <h2>Ask a policy question</h2>
+    <p class="intro">Answers come only from Lumen Logistics’ company docs, with the doc and section they came from.</p>
+    <form class="ask" id="ask-form">
+      <input id="question" placeholder="e.g. How many vacation days do I get?" autocomplete="off">
+      <button class="btn" id="ask-btn" type="submit">Ask</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div id="reply"></div>
+  </section>
+
+  <section id="tab-conflicts" hidden>
+    <h2>Docs that drifted</h2>
+    <p class="intro">Found by the conflict scan. The owner of the outdated doc approves or rejects each fix.</p>
+    <div id="conflict-list"></div>
+  </section>
+
+  <section id="tab-evals" hidden>
+    <h2>How we tested it</h2>
+    <p class="intro">16 test questions with known answers, including 3 that are not in any doc. Traced and scored with Future AGI.</p>
+    <div class="tiles" id="tiles"></div>
+    <table>
+      <thead><tr><th>ID</th><th>Question</th><th>DocDrift’s answer</th><th>Result</th></tr></thead>
+      <tbody id="eval-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const EXAMPLES = [
+  "How many vacation days do I get?",
+  "How often do I change my password?",
+  "When is the expense claim deadline?",
+  "How many days of paternity leave do I get?",
+];
+
+const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(path, options = {}) {
+  const response = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Something went wrong.");
+  return data;
+}
+
+function showTab(name) {
+  document.querySelectorAll("main section").forEach((s) => { s.hidden = s.id !== `tab-${name}`; });
+  document.querySelectorAll("nav button").forEach((b) => {
+    if (b.dataset.tab === name) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
+  if (name === "conflicts") loadConflicts();
+  if (name === "evals") loadEvals();
+}
+
+function renderReply(reply) {
+  const found = reply.found;
+  const conflicts = (reply.conflicts || []).map((c) =>
+    `<div class="warn"><b>Heads up:</b> ${esc(c.docs.join(" vs "))}. ${esc(c.detail)}</div>`).join("");
+  document.getElementById("reply").innerHTML = `
+    <div class="card ${found ? "found" : "notfound"}">
+      <div class="label">${found ? "Answer" : "Not found"}</div>
+      <p class="answer">${esc(reply.answer)}</p>
+      ${found ? `<span class="source">${esc(reply.source)} › ${esc(reply.section)}</span>` : ""}
+      ${conflicts}
+      ${reply.flag ? `<div class="warn">${esc(reply.flag)}</div>` : ""}
+    </div>`;
+}
+
+async function ask(question) {
+  const button = document.getElementById("ask-btn");
+  document.getElementById("question").value = question;
+  button.disabled = true;
+  button.textContent = "Thinking…";
+  document.getElementById("reply").innerHTML = "";
+  try {
+    renderReply(await api("/api/ask", { method: "POST", body: JSON.stringify({ question }) }));
+  } catch (error) {
+    document.getElementById("reply").innerHTML = `<p class="error">${esc(error.message)}</p>`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Ask";
+  }
+}
+
+function conflictCard(c, i) {
+  const current = c.docs.indexOf(c.current) === 0 ? c.doc_a_says : c.doc_b_says;
+  const outdated = c.docs.indexOf(c.outdated) === 0 ? c.doc_a_says : c.doc_b_says;
+  const actions = c.status === "pending"
+    ? `<button class="btn approve" data-i="${i}" data-status="approved">Approve fix</button>
+       <button class="btn reject" data-i="${i}" data-status="rejected">Reject</button>`
+    : `<button class="undo" data-i="${i}" data-status="pending">Undo</button>`;
+  return `<div class="card">
+    <div class="row"><h3>${esc(c.topic.charAt(0).toUpperCase() + c.topic.slice(1))}</h3><span class="status ${esc(c.status)}">${esc(c.status)}</span></div>
+    <div class="compare">
+      <div class="side current"><b>Current · ${esc(c.current)}</b>${esc(current)}</div>
+      <div class="side outdated"><b>Outdated · ${esc(c.outdated)}</b>${esc(outdated)}</div>
+    </div>
+    <p class="fix"><b>Suggested fix:</b> ${esc(c.fix)} <br><b>Owner:</b> ${esc(c.owner)}</p>
+    <div class="actions">${actions}</div>
+  </div>`;
+}
+
+async function loadConflicts() {
+  const conflicts = await api("/api/conflicts");
+  const pending = conflicts.filter((c) => c.status === "pending").length;
+  const badge = document.getElementById("pending-count");
+  badge.hidden = pending === 0;
+  badge.textContent = pending;
+  document.getElementById("conflict-list").innerHTML = conflicts.length
+    ? conflicts.map(conflictCard).join("")
+    : `<div class="card">No conflicts yet. Run <code>python scan_cli.py</code> first.</div>`;
+}
+
+async function loadEvals() {
+  const e = await api("/api/evals");
+  const tile = (value, label) => `<div class="tile"><div class="big">${value}</div><div class="label">${label}</div></div>`;
+  document.getElementById("tiles").innerHTML =
+    tile(`${e.passed}/${e.total}`, "Pass every check") +
+    tile(`${e.checks.source}/${e.total}`, "Cited the right doc") +
+    tile(`${e.checks.found}/${e.total}`, "Found / not found right") +
+    tile(e.adherence === null ? "–" : e.adherence.toFixed(2), "Future AGI adherence");
+  document.getElementById("eval-rows").innerHTML = e.cases.map((c) => `<tr>
+    <td>${esc(c.id)}</td><td>${esc(c.question)}</td><td>${esc(c.answer)}</td>
+    <td class="${c.passed ? "pass" : "fail"}">${c.passed ? "Pass" : "Fail"}</td></tr>`).join("");
+}
+
+document.getElementById("chips").innerHTML = EXAMPLES.map((q) => `<button type="button">${esc(q)}</button>`).join("");
+document.getElementById("chips").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+document.getElementById("ask-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const question = document.getElementById("question").value.trim();
+  if (!question) {
+    document.getElementById("reply").innerHTML = `<p class="error">Type a question first.</p>`;
+    return;
+  }
+  ask(question);
+});
+document.getElementById("conflict-list").addEventListener("click", async (e) => {
+  const { i, status } = e.target.dataset;
+  if (!status) return;
+  await api(`/api/conflicts/${i}`, { method: "POST", body: JSON.stringify({ status }) });
+  loadConflicts();
+});
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+loadConflicts();
+</script>
+</body>
+</html>
