@@ -61,8 +61,7 @@ SCENES = [
               "sticking to the docs. The evals also caught a real bug. It said you can work from home three "
               "days, but left out that Tuesday is a required office day. I fixed the prompt, and that question "
               "now passes. The one left: it doesn't treat office hours and core hours as the same rule."),
-    ("close", "Next, I want to connect it to Google Drive and Notion, so it can watch a company's real docs. "
-              "DocDrift. Answers from your docs, and catches the ones that drifted. The code is on GitHub."),
+    ("close", "DocDrift. Answers from your docs, and catches the ones that drifted."),
 ]
 
 
@@ -257,17 +256,8 @@ def render_how(t, d):
 def render_close(t, d):
     img = blank()
     draw = ImageDraw.Draw(img)
-    if t < 5.5:
-        center_text(draw, 300, "What's next", 40, MUTED, False)
-        slam(img, t, 0.3, "Google Drive", 90, WHITE, 470)
-        slam(img, t, 1.8, "+ Notion", 90, BLUE, 600)
-        return img
-    logo(draw, 400, 170)
-    center_text(draw, 540, "Answers from your docs. Catches the ones that drifted.", 44, MUTED, False)
-    a = appear(t, 8.0)
-    if a > 0:
-        center_text(draw, 700, "github.com/eternity1327/DocDrift", 48, fade(BLUE, a))
-        center_text(draw, 790, "Built for Future AGI Hacks · Track 5", 34, fade(MUTED, a), False)
+    logo(draw, 420, 170)
+    center_text(draw, 580, "Answers from your docs. Catches the ones that drifted.", 48, fade(MUTED, appear(t, 0.8)), False)
     return img
 
 
