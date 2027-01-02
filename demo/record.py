@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -10,7 +11,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "out" / "clips"
 CONFLICTS = ROOT / "conflicts.json"
-URL = "http://localhost:8000"
+URL = f"http://localhost:{os.environ.get('PORT', 8000)}"
 SIZE = {"width": 1440, "height": 810}
 
 

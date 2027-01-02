@@ -63,6 +63,35 @@ python -m venv .venv-evals
 .venv-evals\Scripts\python run_fi_evals.py
 ```
 
+## Google Drive
+
+DocDrift can read a Google Drive folder. It uses [rclone](https://rclone.org) with read-only access.
+
+1. In Google Cloud, create a project, enable the Google Drive API, and create an OAuth client of type Desktop app. Add yourself as a test user.
+2. Connect rclone:
+   ```
+   rclone config create gdrive drive client_id=YOUR_ID client_secret=YOUR_SECRET scope=drive.readonly
+   ```
+3. Put your Google Docs in a Drive folder named `DocDrift Demo`. Start each doc with its details, then use headings for sections:
+   ```
+   Department: Operations
+   Owner: Carlo Reyes
+   Version: 2.0
+   Effective date: 2026-11-01
+   Status: active
+
+   ## Driving Hours
+   Drivers may drive at most 8 hours per shift.
+   ```
+4. Sync, or press **Sync from Google Drive** on the Conflicts tab:
+   ```
+   python sync_drive.py
+   ```
+
+The sync exports each doc as Markdown into `docs/drive/`, rebuilds the index, and scans only the doc pairs that include a Drive doc. If a doc has no details, DocDrift uses its last edit date.
+
+Set `PORT` if port 8000 is taken: `$env:PORT="8001"; python app.py`.
+
 ## Status
 
 - [x] Document search (ChromaDB + Ollama embeddings)
@@ -72,7 +101,8 @@ python -m venv .venv-evals
 - [x] Future AGI tracing
 - [x] Evals: 16 test questions, plus Future AGI context adherence
 - [x] Web UI
+- [x] Google Drive sync (rclone, read-only)
 
 ## Demo video
 
-`demo/capture.py` records screens from the running app, and `demo/make_video.py` turns them into a narrated demo video (Edge TTS + FFmpeg).
+`demo/record.py` records screen clips from the running app, and `demo/make_video.py` turns them into a narrated demo video (Edge TTS + FFmpeg).

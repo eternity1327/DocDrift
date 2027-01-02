@@ -31,6 +31,8 @@ main { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
 .ask input { flex: 1; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 17px; }
 .btn { padding: 12px 20px; border-radius: 12px; border: none; background: var(--blue); color: #FFF; font-weight: 700; cursor: pointer; }
 .btn:disabled { opacity: 0.6; cursor: wait; }
+.sync { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+#sync-status { color: var(--muted, #667); font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
 .chips button { border: 1.5px solid var(--line); background: var(--card); padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--soft); }
 .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
@@ -98,6 +100,7 @@ th { background: #EEF2F9; font-size: 13px; color: var(--soft); }
   <section id="tab-conflicts" hidden>
     <h2>Docs that drifted</h2>
     <p class="intro">Found by the conflict scan. The owner of the outdated doc approves or rejects each fix.</p>
+    <div class="sync"><button class="btn" id="sync-btn" type="button">Sync from Google Drive</button><span id="sync-status"></span></div>
     <div id="conflict-list"></div>
   </section>
 
@@ -227,6 +230,20 @@ document.getElementById("conflict-list").addEventListener("click", async (e) => 
   if (!status) return;
   await api(`/api/conflicts/${i}`, { method: "POST", body: JSON.stringify({ status }) });
   loadConflicts();
+});
+document.getElementById("sync-btn").addEventListener("click", async (e) => {
+  const status = document.getElementById("sync-status");
+  e.target.disabled = true;
+  status.textContent = "Reading your Drive folder and scanning for conflicts…";
+  try {
+    const result = await api("/api/sync", { method: "POST" });
+    status.textContent = `Synced ${result.docs} Drive docs, found ${result.conflicts} conflicts.`;
+    loadConflicts();
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    e.target.disabled = false;
+  }
 });
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
 loadConflicts();

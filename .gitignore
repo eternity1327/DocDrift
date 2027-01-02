@@ -3,3 +3,5 @@ chroma/
 __pycache__/
 .venv-evals/
 demo/out/
+drive_raw/
+docs/drive/

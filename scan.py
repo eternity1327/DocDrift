@@ -52,17 +52,22 @@ def check_pair(doc_a, doc_b, sections):
     return found
 
 
-def scan():
+def scan(prefix=""):
     load_env()
     tracer = setup_tracing()
     with tracer.start_as_current_span("docdrift.scan") as span:
         span.set_attribute("gen_ai.span.kind", "AGENT")
-        pairs = candidate_pairs(load_chunks())
+        pairs = {pair: sections for pair, sections in candidate_pairs(load_chunks()).items()
+                 if any(doc.startswith(prefix) for doc in pair)}
         span.set_attribute("docdrift.pairs_checked", len(pairs))
         conflicts = []
         for (doc_a, doc_b), sections in sorted(pairs.items()):
             conflicts.extend(check_pair(doc_a, doc_b, list(sections.values())))
         span.set_attribute("docdrift.conflicts_found", len(conflicts))
         span.set_attribute("output.value", json.dumps(conflicts))
-    OUTPUT.write_text(json.dumps(conflicts, indent=2), encoding="utf-8")
+    kept = []
+    if prefix and OUTPUT.exists():
+        kept = [c for c in json.loads(OUTPUT.read_text(encoding="utf-8"))
+                if not any(doc.startswith(prefix) for doc in c["docs"])]
+    OUTPUT.write_text(json.dumps(kept + conflicts, indent=2), encoding="utf-8")
     return pairs, conflicts

@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -11,7 +14,7 @@ CONFLICTS = ROOT / "conflicts.json"
 RESULTS = ROOT / "eval" / "results.json"
 FI_RESULTS = ROOT / "eval" / "fi_results.json"
 STATUSES = {"approved", "rejected", "pending"}
-PORT = 8000
+PORT = int(os.environ.get("PORT", 8000))
 
 
 def read_json(path, default):
@@ -68,6 +71,12 @@ class Handler(BaseHTTPRequestHandler):
             flush()
             reply.pop("context", None)
             return self.send_json(reply)
+        if self.path == "/api/sync":
+            run = subprocess.run([sys.executable, str(ROOT / "sync_drive.py")], cwd=ROOT, capture_output=True, text=True)
+            if run.returncode:
+                return self.send_json({"error": "Sync failed. Run python sync_drive.py to see why."}, 500)
+            conflicts = [c for c in read_json(CONFLICTS, []) if any(d.startswith("drive/") for d in c["docs"])]
+            return self.send_json({"docs": run.stdout.count("Synced "), "conflicts": len(conflicts)})
         if self.path.startswith("/api/conflicts/"):
             index = int(self.path.rsplit("/", 1)[1])
             status = self.read_body().get("status")
