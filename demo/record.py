@@ -50,11 +50,11 @@ def evals_flow(page, mark):
     page.wait_for_timeout(600)
     page.click("nav button[data-tab=evals]")
     mark("tab")
-    page.wait_for_timeout(9000)
+    page.wait_for_timeout(12500)
     smooth_scroll(page, 260, 2)
-    page.wait_for_timeout(8000)
-    smooth_scroll(page, 280, 2)
-    page.wait_for_timeout(9000)
+    page.wait_for_timeout(4000)
+    smooth_scroll(page, 330, 2)
+    page.wait_for_timeout(11000)
 
 
 FLOWS = {
@@ -85,19 +85,21 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     backup = CONFLICTS.read_text(encoding="utf-8")
     server = subprocess.Popen([sys.executable, str(ROOT / "app.py")], cwd=ROOT)
-    marks = {}
+    marks_file = OUT / "marks.json"
+    marks = json.loads(marks_file.read_text(encoding="utf-8")) if marks_file.exists() else {}
+    names = sys.argv[1:] or list(FLOWS)
     try:
         time.sleep(4)
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            for name, flow in FLOWS.items():
-                marks[name] = record(browser, name, flow)
+            for name in names:
+                marks[name] = record(browser, name, FLOWS[name])
                 print(f"Recorded {name}: {marks[name]}", flush=True)
             browser.close()
     finally:
         server.terminate()
         CONFLICTS.write_text(backup, encoding="utf-8")
-    (OUT / "marks.json").write_text(json.dumps(marks, indent=2), encoding="utf-8")
+    marks_file.write_text(json.dumps(marks, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

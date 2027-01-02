@@ -57,10 +57,10 @@ SCENES = [
     ("trace", "Here are the real traces in Future AGI. Every question, every answer, and every eval run shows up, "
               "so I can see exactly what the agent did."),
     ("evals", "To test it, I wrote sixteen questions with known answers, including three that aren't in any "
-              "doc. It passes fifteen on every check, and Future AGI scores its answers one point zero for "
-              "sticking to the docs. The evals also caught a real bug. It said you can work from home three "
-              "days, but left out that Tuesday is a required office day. I fixed the prompt, and that question "
-              "now passes. The one left: it doesn't treat office hours and core hours as the same rule."),
+              "doc. It passes all sixteen on every check, and Future AGI scores its answers one point zero for "
+              "sticking to the docs. The evals also caught real bugs. One answer left out that Tuesday is a "
+              "required office day, and Future AGI flagged another that dropped the fifty thousand peso limit. "
+              "I fixed both, and every question now passes."),
     ("close", "DocDrift. Answers from your docs, and catches the ones that drifted."),
 ]
 

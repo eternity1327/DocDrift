@@ -18,6 +18,7 @@ Rules:
 - If sections disagree, trust the one with status "active" and the newest effective_date.
 - Never use outside knowledge. Never guess numbers.
 - Include every condition or exception the doc attaches to the rule (required days, limits, approvals).
+- If the rule depends on a threshold (an amount, a number of days), state the threshold in the answer.
 - List every disagreement you see between sections in conflicts.
 - If a known conflict is about the same topic as the question, list it in conflicts too. Leave out the others.
 Reply with JSON only:
@@ -57,13 +58,33 @@ def chat_json(system_prompt, user_content, span_name):
         return json.loads(content)
 
 
-def known_conflicts(sources):
+def load_conflicts(sources):
     if not CONFLICTS_FILE.exists():
-        return "None"
+        return []
     conflicts = json.loads(CONFLICTS_FILE.read_text(encoding="utf-8"))
+    return [c for c in conflicts if set(c["docs"]) <= sources]
+
+
+def normalize(text):
+    return " ".join(text.replace("\u202f", " ").lower().split()).rstrip(".")
+
+
+def quoted_conflicts(reply, hits):
+    used = [h["text"] for h in hits if h["source"] == reply.get("source") and h["section"] == reply.get("section")]
+    if not used:
+        return []
+    text = normalize(used[0])
+    return [
+        {"docs": c["docs"], "detail": f"{c['docs'][0]} says \"{c['doc_a_says']}\" but {c['docs'][1]} says \"{c['doc_b_says']}\""}
+        for c in load_conflicts({h["source"] for h in hits})
+        if normalize(c["doc_a_says"]) in text or normalize(c["doc_b_says"]) in text
+    ]
+
+
+def known_conflicts(sources):
     lines = [
         f"- {c['topic']}: {c['docs'][0]} says \"{c['doc_a_says']}\" but {c['docs'][1]} says \"{c['doc_b_says']}\""
-        for c in conflicts if set(c["docs"]) <= sources
+        for c in load_conflicts(sources)
     ]
     return "\n".join(lines) or "None"
 
@@ -83,6 +104,9 @@ def verify(reply, hits):
     ]
     if not reply.get("found"):
         reply["answer"] = NOT_FOUND
+        return reply
+    listed = {frozenset(c.get("docs", [])) for c in reply["conflicts"]}
+    reply["conflicts"] += [c for c in quoted_conflicts(reply, hits) if frozenset(c["docs"]) not in listed]
     return reply
 
 

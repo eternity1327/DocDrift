@@ -6,7 +6,7 @@
     "expected_answer": "18 days",
     "expected_source": "hr/leave-policy-v2.md",
     "should_flag_conflict": true,
-    "actual_answer": "You receive 18 days of paid vacation leave per year.",
+    "actual_answer": "Regular employees receive 18 days of paid vacation leave per year.",
     "actual_source": "hr/leave-policy-v2.md",
     "conflicts": [
       {
@@ -14,14 +14,14 @@
           "hr/employee-handbook.md",
           "hr/leave-policy-v2.md"
         ],
-        "detail": "Employee handbook says 15 days, leave-policy-v2 says 18 days."
+        "detail": "Employee handbook states 15 days, while leave-policy-v2 states 18 days."
       },
       {
         "docs": [
           "hr/leave-policy-v1.md",
           "hr/leave-policy-v2.md"
         ],
-        "detail": "Leave-policy-v1 says 15 days, leave-policy-v2 says 18 days."
+        "detail": "Leave-policy-v1 states 15 days, while leave-policy-v2 states 18 days."
       }
     ],
     "context": "[hr/leave-policy-v2.md | section: Vacation Leave | status: active | effective: 2026-06-01 | version: 2.0 | owner: Maria Santos]\nLeave Policy - Vacation Leave\nRegular employees get 18 days of paid vacation leave per year.\n\n[hr/leave-policy-v1.md | section: Vacation Leave | status: superseded | effective: 2024-01-10 | version: 1.0 | owner: Maria Santos]\nLeave Policy - Vacation Leave\nRegular employees get 15 days of paid vacation leave per year.\n\n[hr/employee-handbook.md | section: Benefits | status: active | effective: 2025-03-01 | version: 3.1 | owner: Maria Santos]\nEmployee Handbook - Benefits\nRegular employees get 15 days of paid vacation leave and 10 days of paid sick leave per year. Health insurance starts on your first day.\n\n[hr/leave-policy-v2.md | section: Carry Over | status: active | effective: 2026-06-01 | version: 2.0 | owner: Maria Santos]\nLeave Policy - Carry Over\nUp to 10 unused vacation days can be carried over to the next year.\n\n[hr/leave-policy-v1.md | section: Carry Over | status: superseded | effective: 2024-01-10 | version: 1.0 | owner: Maria Santos]\nLeave Policy - Carry Over\nUp to 5 unused vacation days can be carried over to the next year.",
@@ -39,7 +39,7 @@
     "expected_answer": "Up to 10 days",
     "expected_source": "hr/leave-policy-v2.md",
     "should_flag_conflict": true,
-    "actual_answer": "Up to 10 unused vacation days can be carried over to the next year.",
+    "actual_answer": "You can carry over up to 10 unused vacation days to the next year.",
     "actual_source": "hr/leave-policy-v2.md",
     "conflicts": [
       {
@@ -65,7 +65,7 @@
     "expected_answer": "Up to 3 days",
     "expected_source": "hr/remote-work-policy.md",
     "should_flag_conflict": true,
-    "actual_answer": "You can work from home up to 3 days per week, but Tuesday is a required office day for all teams.",
+    "actual_answer": "You may work from home up to 3 days per week, but Tuesday is a required office day for all teams.",
     "actual_source": "hr/remote-work-policy.md",
     "conflicts": [
       {
@@ -73,7 +73,7 @@
           "hr/onboarding-guide.md",
           "hr/remote-work-policy.md"
         ],
-        "detail": "hr/onboarding-guide.md (effective 2025-09-15) permits up to 2 days per week after probation with manager approval, whereas hr/remote-work-policy.md (effective 2026-02-01) permits up to 3 days per week for all employees."
+        "detail": "hr/onboarding-guide.md says after probation you may work from home up to 2 days a week with manager approval, while hr/remote-work-policy.md says employees can work from home up to 3 days per week. The newer active policy (effective 2026-02-01) overrides, so 3 days applies."
       }
     ],
     "context": "[hr/remote-work-policy.md | section: Schedule | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Schedule\nEmployees can work from home up to 3 days per week. Tuesday is a required office day for all teams.\n\n[hr/onboarding-guide.md | section: Work Setup | status: active | effective: 2025-09-15 | version: 1.2 | owner: Paolo Reyes]\nNew Hire Onboarding Guide - Work Setup\nAfter probation, you may work from home up to 2 days a week with your manager's approval.\n\n[hr/leave-policy-v2.md | section: Filing | status: active | effective: 2026-06-01 | version: 2.0 | owner: Maria Santos]\nLeave Policy - Filing\nFile vacation leave at least 5 working days in advance through the HR portal.\n\n[hr/leave-policy-v1.md | section: Filing | status: superseded | effective: 2024-01-10 | version: 1.0 | owner: Maria Santos]\nLeave Policy - Filing\nFile vacation leave at least 3 working days in advance through the HR portal.\n\n[hr/employee-handbook.md | section: Benefits | status: active | effective: 2025-03-01 | version: 3.1 | owner: Maria Santos]\nEmployee Handbook - Benefits\nRegular employees get 15 days of paid vacation leave and 10 days of paid sick leave per year. Health insurance starts on your first day.",
@@ -99,7 +99,7 @@
           "it/it-faq.md",
           "it/password-policy.md"
         ],
-        "detail": "Password length requirement differs: it/it-faq.md requires at least 8 characters with one number and one symbol, while it/password-policy.md requires at least 14 characters."
+        "detail": "Password length: it/it-faq.md says \"At least 8 characters, with one number and one symbol.\" but it/password-policy.md says \"Passwords must be at least 14 characters long.\""
       }
     ],
     "context": "[it/password-policy.md | section: Length | status: active | effective: 2026-04-01 | version: 2.0 | owner: Carlo Mendoza]\nPassword Policy - Length\nPasswords must be at least 14 characters long.\n\n[it/it-faq.md | section: How long should my password be? | status: active | effective: 2024-08-20 | version: 1.0 | owner: Carlo Mendoza]\nIT FAQ - How long should my password be?\nAt least 8 characters, with one number and one symbol.\n\n[it/password-policy.md | section: Change | status: active | effective: 2026-04-01 | version: 2.0 | owner: Carlo Mendoza]\nPassword Policy - Change\nPasswords must be changed every 180 days.\n\n[it/it-faq.md | section: How often do I change my password? | status: active | effective: 2024-08-20 | version: 1.0 | owner: Carlo Mendoza]\nIT FAQ - How often do I change my password?\nEvery 90 days. You will get an email reminder.\n\n[it/password-policy.md | section: MFA | status: active | effective: 2026-04-01 | version: 2.0 | owner: Carlo Mendoza]\nPassword Policy - MFA\nMulti-factor authentication is required on all company accounts.",
@@ -125,7 +125,7 @@
           "it/it-faq.md",
           "it/password-policy.md"
         ],
-        "detail": "Password Change Frequency: it/it-faq.md says \"Every 90 days. You will get an email reminder.\" but it/password-policy.md says \"Passwords must be changed every 180 days.\""
+        "detail": "Password Change Frequency: it/it-faq.md says \"Every 90 days\" while it/password-policy.md says \"Passwords must be changed every 180 days.\" The newer active policy (effective 2026-04-01) overrides the older FAQ (effective 2024-08-20)."
       }
     ],
     "context": "[it/it-faq.md | section: How often do I change my password? | status: active | effective: 2024-08-20 | version: 1.0 | owner: Carlo Mendoza]\nIT FAQ - How often do I change my password?\nEvery 90 days. You will get an email reminder.\n\n[it/password-policy.md | section: Change | status: active | effective: 2026-04-01 | version: 2.0 | owner: Carlo Mendoza]\nPassword Policy - Change\nPasswords must be changed every 180 days.\n\n[it/password-policy.md | section: Length | status: active | effective: 2026-04-01 | version: 2.0 | owner: Carlo Mendoza]\nPassword Policy - Length\nPasswords must be at least 14 characters long.\n\n[it/laptop-request.md | section: Replacement | status: active | effective: 2025-11-01 | version: 1.1 | owner: Carlo Mendoza]\nLaptop and Equipment Request - Replacement\nLaptops are replaced every 4 years, or earlier if damaged.\n\n[it/it-faq.md | section: How long should my password be? | status: active | effective: 2024-08-20 | version: 1.0 | owner: Carlo Mendoza]\nIT FAQ - How long should my password be?\nAt least 8 characters, with one number and one symbol.",
@@ -151,7 +151,7 @@
           "finance/expense-policy.md",
           "finance/travel-policy.md"
         ],
-        "detail": "Expense policy sets a 30\u2011day submission deadline, while travel policy sets a 15\u2011day deadline for travel expense claims."
+        "detail": "expense-policy says 30 days for all expense claims, travel-policy says 15 days for travel expense claims; expense-policy is newer (effective 2026-01-15) so its 30\u2011day rule is authoritative."
       }
     ],
     "context": "[finance/expense-policy.md | section: Deadline | status: active | effective: 2026-01-15 | version: 2.0 | owner: Ana Cruz]\nExpense Policy - Deadline\nSubmit expense claims within 30 days of the expense date.\n\n[finance/travel-policy.md | section: Claims | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Claims\nSubmit travel expense claims within 15 days after the trip.\n\n[finance/reimbursement-faq.md | section: When do I get paid back? | status: active | effective: 2026-01-15 | version: 1.0 | owner: Ana Cruz]\nReimbursement FAQ - When do I get paid back?\nApproved claims are paid with your salary on the 15th and 30th of the month.\n\n[finance/reimbursement-faq.md | section: Where do I submit? | status: active | effective: 2026-01-15 | version: 1.0 | owner: Ana Cruz]\nReimbursement FAQ - Where do I submit?\nSubmit claims in the Finance portal under \"Expense Claims\".\n\n[finance/expense-policy.md | section: Approval | status: active | effective: 2026-01-15 | version: 2.0 | owner: Ana Cruz]\nExpense Policy - Approval\nClaims are approved by your direct manager, then checked by Finance.",
@@ -169,14 +169,22 @@
     "expected_answer": "9:00 AM to 6:00 PM",
     "expected_source": "ops/office-guide.md",
     "should_flag_conflict": true,
-    "actual_answer": "The core working hours are 9:00\u202fAM to 6:00\u202fPM, Monday through Friday.",
+    "actual_answer": "The core working hours are 9:00\u202fAM to 6:00\u202fPM.",
     "actual_source": "ops/office-guide.md",
-    "conflicts": [],
+    "conflicts": [
+      {
+        "docs": [
+          "hr/employee-handbook.md",
+          "ops/office-guide.md"
+        ],
+        "detail": "hr/employee-handbook.md says \"Office hours are 8:00 AM to 5:00 PM, Monday to Friday, with a 1-hour lunch break.\" but ops/office-guide.md says \"Office is open from 7:00 AM to 7:00 PM, Monday to Friday. Core working hours are 9:00 AM to 6:00 PM.\""
+      }
+    ],
     "context": "[ops/office-guide.md | section: Office Hours | status: active | effective: 2026-03-01 | version: 1.0 | owner: Jessa Villanueva]\nOffice Guide - Office Hours\nThe office is open from 7:00 AM to 7:00 PM, Monday to Friday. Core working hours are 9:00 AM to 6:00 PM.\n\n[hr/employee-handbook.md | section: Working Hours | status: active | effective: 2025-03-01 | version: 3.1 | owner: Maria Santos]\nEmployee Handbook - Working Hours\nOffice hours are 8:00 AM to 5:00 PM, Monday to Friday, with a 1-hour lunch break.\n\n[hr/remote-work-policy.md | section: Schedule | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Schedule\nEmployees can work from home up to 3 days per week. Tuesday is a required office day for all teams.\n\n[hr/overtime-policy.md | section: Filing | status: active | effective: 2025-07-01 | version: 1.0 | owner: Maria Santos]\nOvertime Policy - Filing\nFile overtime in the HR portal within 3 working days after the overtime was worked.\n\n[hr/remote-work-policy.md | section: Requirements | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Requirements\nRemote employees must be online on Slack during office hours and use the company VPN.",
     "checks": {
       "found": true,
       "source": true,
-      "conflict": false,
+      "conflict": true,
       "answer": true
     }
   },
@@ -223,7 +231,7 @@
     "expected_answer": "The CFO",
     "expected_source": "finance/procurement-policy.md",
     "should_flag_conflict": false,
-    "actual_answer": "The purchase must be approved by the CFO.",
+    "actual_answer": "Purchases above PHP\u202f50,000 require approval from the CFO, so an PHP\u202f80,000 purchase must be approved by the CFO.",
     "actual_source": "finance/procurement-policy.md",
     "conflicts": [],
     "context": "[finance/procurement-policy.md | section: Approval | status: active | effective: 2025-10-01 | version: 1.0 | owner: Ana Cruz]\nProcurement Policy - Approval\nPurchases above PHP 50,000 need approval from the CFO. Purchases at or below PHP 50,000 need department head approval.\n\n[finance/procurement-policy.md | section: Quotes | status: active | effective: 2025-10-01 | version: 1.0 | owner: Ana Cruz]\nProcurement Policy - Quotes\nPurchases above PHP 50,000 need at least 3 supplier quotes.\n\n[finance/expense-policy.md | section: Approval | status: active | effective: 2026-01-15 | version: 2.0 | owner: Ana Cruz]\nExpense Policy - Approval\nClaims are approved by your direct manager, then checked by Finance.\n\n[finance/expense-policy.md | section: Receipts | status: active | effective: 2026-01-15 | version: 2.0 | owner: Ana Cruz]\nExpense Policy - Receipts\nOfficial receipts are required for any expense above PHP 500.\n\n[finance/travel-policy.md | section: Approval | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Approval\nTrips must be approved by your department head.",
@@ -241,7 +249,7 @@
     "expected_answer": "Within 1 hour",
     "expected_source": "it/security-incident.md",
     "should_flag_conflict": false,
-    "actual_answer": "Phishing emails should be reported within 1 hour of noticing the incident.",
+    "actual_answer": "Report a phishing email within 1 hour of noticing it.",
     "actual_source": "it/security-incident.md",
     "conflicts": [],
     "context": "[it/security-incident.md | section: What to Report | status: active | effective: 2026-01-20 | version: 1.0 | owner: Carlo Mendoza]\nSecurity Incident Reporting - What to Report\nPhishing emails, lost laptops or phones, suspicious logins, and shared passwords.\n\n[it/security-incident.md | section: When | status: active | effective: 2026-01-20 | version: 1.0 | owner: Carlo Mendoza]\nSecurity Incident Reporting - When\nReport within 1 hour of noticing the incident.\n\n[it/laptop-request.md | section: Turnaround | status: active | effective: 2025-11-01 | version: 1.1 | owner: Carlo Mendoza]\nLaptop and Equipment Request - Turnaround\nRequests are fulfilled within 5 business days after approval.\n\n[it/security-incident.md | section: How | status: active | effective: 2026-01-20 | version: 1.0 | owner: Carlo Mendoza]\nSecurity Incident Reporting - How\nEmail security@lumenlogistics.example or call the IT hotline at local 5050.\n\n[hr/overtime-policy.md | section: Filing | status: active | effective: 2025-07-01 | version: 1.0 | owner: Maria Santos]\nOvertime Policy - Filing\nFile overtime in the HR portal within 3 working days after the overtime was worked.",
@@ -277,7 +285,7 @@
     "expected_answer": "PHP 800 per day",
     "expected_source": "finance/travel-policy.md",
     "should_flag_conflict": false,
-    "actual_answer": "PHP 800 per day for local trips",
+    "actual_answer": "PHP 800 per day",
     "actual_source": "finance/travel-policy.md",
     "conflicts": [],
     "context": "[finance/travel-policy.md | section: Meal Allowance | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Meal Allowance\nThe meal allowance is PHP 800 per day for local trips.\n\n[finance/travel-policy.md | section: Claims | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Claims\nSubmit travel expense claims within 15 days after the trip.\n\n[finance/travel-policy.md | section: Booking | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Booking\nBook flights and hotels through the Finance travel desk at least 7 days before the trip.\n\n[finance/travel-policy.md | section: Approval | status: active | effective: 2025-05-01 | version: 1.0 | owner: Ana Cruz]\nBusiness Travel Policy - Approval\nTrips must be approved by your department head.\n\n[hr/employee-handbook.md | section: Benefits | status: active | effective: 2025-03-01 | version: 3.1 | owner: Maria Santos]\nEmployee Handbook - Benefits\nRegular employees get 15 days of paid vacation leave and 10 days of paid sick leave per year. Health insurance starts on your first day.",
@@ -296,7 +304,7 @@
     "expected_source": null,
     "should_flag_conflict": false,
     "actual_answer": "I couldn't find this in the company docs. Please ask the document owner or HR.",
-    "actual_source": null,
+    "actual_source": "",
     "conflicts": [],
     "context": "[hr/leave-policy-v1.md | section: Sick Leave | status: superseded | effective: 2024-01-10 | version: 1.0 | owner: Maria Santos]\nLeave Policy - Sick Leave\nEmployees get 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive days.\n\n[hr/leave-policy-v2.md | section: Sick Leave | status: active | effective: 2026-06-01 | version: 2.0 | owner: Maria Santos]\nLeave Policy - Sick Leave\nEmployees get 10 days of paid sick leave per year. A medical certificate is required for sick leave longer than 2 consecutive days.\n\n[hr/employee-handbook.md | section: Benefits | status: active | effective: 2025-03-01 | version: 3.1 | owner: Maria Santos]\nEmployee Handbook - Benefits\nRegular employees get 15 days of paid vacation leave and 10 days of paid sick leave per year. Health insurance starts on your first day.\n\n[hr/leave-policy-v2.md | section: Vacation Leave | status: active | effective: 2026-06-01 | version: 2.0 | owner: Maria Santos]\nLeave Policy - Vacation Leave\nRegular employees get 18 days of paid vacation leave per year.\n\n[hr/leave-policy-v1.md | section: Vacation Leave | status: superseded | effective: 2024-01-10 | version: 1.0 | owner: Maria Santos]\nLeave Policy - Vacation Leave\nRegular employees get 15 days of paid vacation leave per year.",
     "checks": {
@@ -314,7 +322,7 @@
     "expected_source": null,
     "should_flag_conflict": false,
     "actual_answer": "I couldn't find this in the company docs. Please ask the document owner or HR.",
-    "actual_source": null,
+    "actual_source": "",
     "conflicts": [],
     "context": "[hr/remote-work-policy.md | section: Requirements | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Requirements\nRemote employees must be online on Slack during office hours and use the company VPN.\n\n[hr/remote-work-policy.md | section: Schedule | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Schedule\nEmployees can work from home up to 3 days per week. Tuesday is a required office day for all teams.\n\n[hr/remote-work-policy.md | section: Eligibility | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Eligibility\nRegular employees who passed probation can work remotely.\n\n[ops/office-guide.md | section: Office Hours | status: active | effective: 2026-03-01 | version: 1.0 | owner: Jessa Villanueva]\nOffice Guide - Office Hours\nThe office is open from 7:00 AM to 7:00 PM, Monday to Friday. Core working hours are 9:00 AM to 6:00 PM.\n\n[ops/office-guide.md | section: Pantry | status: active | effective: 2026-03-01 | version: 1.0 | owner: Jessa Villanueva]\nOffice Guide - Pantry\nFree coffee and water are available on every floor.",
     "checks": {
@@ -332,7 +340,7 @@
     "expected_source": null,
     "should_flag_conflict": false,
     "actual_answer": "I couldn't find this in the company docs. Please ask the document owner or HR.",
-    "actual_source": "",
+    "actual_source": null,
     "conflicts": [],
     "context": "[finance/reimbursement-faq.md | section: When do I get paid back? | status: active | effective: 2026-01-15 | version: 1.0 | owner: Ana Cruz]\nReimbursement FAQ - When do I get paid back?\nApproved claims are paid with your salary on the 15th and 30th of the month.\n\n[hr/overtime-policy.md | section: Pay | status: active | effective: 2025-07-01 | version: 1.0 | owner: Maria Santos]\nOvertime Policy - Pay\nOvertime on regular days is paid at 125% of your hourly rate.\n\n[finance/expense-policy.md | section: Deadline | status: active | effective: 2026-01-15 | version: 2.0 | owner: Ana Cruz]\nExpense Policy - Deadline\nSubmit expense claims within 30 days of the expense date.\n\n[hr/remote-work-policy.md | section: Schedule | status: active | effective: 2026-02-01 | version: 2.0 | owner: Maria Santos]\nRemote Work Policy - Schedule\nEmployees can work from home up to 3 days per week. Tuesday is a required office day for all teams.\n\n[hr/onboarding-guide.md | section: Work Setup | status: active | effective: 2025-09-15 | version: 1.2 | owner: Paolo Reyes]\nNew Hire Onboarding Guide - Work Setup\nAfter probation, you may work from home up to 2 days a week with your manager's approval.",
     "checks": {
